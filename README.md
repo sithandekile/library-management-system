@@ -35,6 +35,17 @@ $ pnpm install
 
 `Book` references `Genre` through a `genreId` foreign key and the Prisma `@relation` field, rather than embedding genre data in each book. This keeps genre names in one normalized record, avoids duplicated and inconsistent genre values, and allows genre metadata and book lists to be queried and updated independently.
 
+## Backend API
+
+Set `DATABASE_URL` and a long random `JWT_SECRET` in `.env`, then apply the Prisma migrations and regenerate the client:
+
+```bash
+pnpm exec prisma migrate deploy
+pnpm exec prisma generate
+```
+
+The API provides full CRUD at `/genres` and `/books`, book search/filtering and pagination through `genreId`, `search`, `page`, and `limit` query parameters, and `/auth/register` and `/auth/login` endpoints. New accounts are always patrons; promote librarian accounts only through trusted database/admin tooling. Book creation, updates, and deletion require a bearer token for a user with the `LIBRARIAN` role. The Postman collection is in `docs/postman_collection.json`.
+
 ## Compile and run the project
 
 ```bash
