@@ -25,3 +25,21 @@ export function getBook(id, signal) {
 export function getGenres(signal) {
   return getJson('/genres', signal);
 }
+
+export async function postJson(path, data) {
+  const response = await fetch(`${API_URL}${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  const result = await response.json();
+
+  if (!response.ok) {
+    const message = Array.isArray(result.message)
+      ? result.message.join(', ')
+      : result.message;
+    throw new Error(message || `The library service returned an error (${response.status}).`);
+  }
+
+  return result;
+}

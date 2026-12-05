@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { getGenres } from '../api.js';
 import BookGrid from '../components/BookGrid.jsx';
 import SearchBar from '../components/SearchBar.jsx';
@@ -37,22 +36,6 @@ export default function HomePage() {
 
   return (
     <div className="site-shell">
-      <header className="site-header">
-        <div className="page-width header-inner">
-          <Link className="brand" to="/" aria-label="Commonplace Library home">
-            <span className="brand-mark" aria-hidden="true">
-              <span />
-              <span />
-            </span>
-            <span className="brand-name">commonplace</span>
-          </Link>
-          <div className="header-note">
-            <span className="status-dot" />
-            <span>Your neighborhood library</span>
-          </div>
-        </div>
-      </header>
-
       <main>
         <section className="hero">
           <div className="page-width hero-inner">

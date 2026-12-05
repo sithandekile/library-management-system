@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getBook } from '../api.js';
+import { useReadingList } from '../context/ReadingListContext.jsx';
 
 const coverStyles = ['cover-ink', 'cover-olive', 'cover-rust', 'cover-plum'];
 
@@ -9,6 +10,7 @@ export default function BookDetail() {
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const { books, addBook, removeBook } = useReadingList();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -58,24 +60,10 @@ export default function BookDetail() {
   }
 
   const coverStyle = coverStyles[Math.abs(book.id) % coverStyles.length];
+  const isAdded = books.some((item) => item.id === book.id);
 
   return (
     <div className="site-shell">
-      <header className="site-header">
-        <div className="page-width header-inner">
-          <Link className="brand" to="/" aria-label="Commonplace Library home">
-            <span className="brand-mark" aria-hidden="true">
-              <span />
-              <span />
-            </span>
-            <span className="brand-name">commonplace</span>
-          </Link>
-          <Link className="back-link" to="/">
-            <span aria-hidden="true">←</span> Back to the collection
-          </Link>
-        </div>
-      </header>
-
       <main className="detail-main page-width">
         <p className="eyebrow detail-breadcrumb">
           <Link to="/">The collection</Link> <span>/</span> Book no. {book.id}
@@ -121,6 +109,17 @@ export default function BookDetail() {
             <Link className="button button-dark detail-return" to="/">
               Explore more books <span aria-hidden="true">↗</span>
             </Link>
+            <button
+              className={`reading-list-toggle detail-list-toggle${isAdded ? ' is-added' : ''}`}
+              type="button"
+              onClick={() =>
+                isAdded ? removeBook(book.id) : addBook(book)
+              }
+              aria-pressed={isAdded}
+            >
+              <span aria-hidden="true">{isAdded ? '✓' : '+'}</span>
+              {isAdded ? 'In your reading list' : 'Add to reading list'}
+            </button>
           </div>
         </section>
       </main>

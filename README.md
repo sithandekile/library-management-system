@@ -57,6 +57,8 @@ pnpm --filter library-system-client dev
 
 The development server is available at `http://localhost:5173`.
 
+The client stores the reading list in browser local storage. Booking and borrow-request forms are protected by the login token and currently save only in the browser; the API does not yet provide reservation or borrowing endpoints.
+
 ## Compile and run the project
 
 ```bash
