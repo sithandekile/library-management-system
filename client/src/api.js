@@ -1,3 +1,5 @@
+import { getAccessToken } from './auth.js';
+
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(
   /\/+$/,
   '',
@@ -26,10 +28,18 @@ export function getGenres(signal) {
   return getJson('/genres', signal);
 }
 
-export async function postJson(path, data) {
+export function getSpaces(signal) {
+  return getJson('/bookings/spaces', signal);
+}
+
+async function sendJson(path, data, token) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
   const response = await fetch(`${API_URL}${path}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(data),
   });
   const result = await response.json();
@@ -42,4 +52,12 @@ export async function postJson(path, data) {
   }
 
   return result;
+}
+
+export function postJson(path, data) {
+  return sendJson(path, data);
+}
+
+export function postAuthenticatedJson(path, data) {
+  return sendJson(path, data, getAccessToken());
 }

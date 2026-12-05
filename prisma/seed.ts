@@ -34,6 +34,12 @@ const books = [
   { title: "A People's History of the United States", author: "Howard Zinn", genre: "History" },
 ];
 
+const spaces = [
+  { name: "Quiet study room", capacity: 4 },
+  { name: "Group study room", capacity: 8 },
+  { name: "Window reading desk", capacity: 1 },
+];
+
 async function main() {
   for (const genre of genres) {
     await prisma.genre.upsert({
@@ -56,6 +62,14 @@ async function main() {
         author: book.author,
         genreId: genre.id,
       },
+    });
+  }
+
+  for (const space of spaces) {
+    await prisma.space.upsert({
+      where: { name: space.name },
+      update: { capacity: space.capacity, isActive: true },
+      create: space,
     });
   }
 }

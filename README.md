@@ -44,7 +44,7 @@ pnpm exec prisma migrate deploy
 pnpm exec prisma generate
 ```
 
-The API provides full CRUD at `/genres` and `/books`, book search/filtering and pagination through `genreId`, `search`, `page`, and `limit` query parameters, and `/auth/register` and `/auth/login` endpoints. New accounts are always patrons; promote librarian accounts only through trusted database/admin tooling. Book creation, updates, and deletion require a bearer token for a user with the `LIBRARIAN` role. The Postman collection is in `docs/postman_collection.json`.
+The API provides full CRUD at `/genres` and `/books`, book search/filtering and pagination through `genreId`, `search`, `page`, and `limit` query parameters, and `/auth/register` and `/auth/login` endpoints. New accounts are always patrons; promote librarian accounts only through trusted database/admin tooling. Book creation, updates, and deletion require a bearer token for a user with the `LIBRARIAN` role. Patrons can submit reading-list books to `POST /borrow-requests` and reserve a space with `POST /bookings`; librarians can list and update borrow requests and view bookings. An approval starts a 14-day loan, with a default fine rate of 1 per overdue day. The Postman collection is in `docs/postman_collection.json`.
 
 ## React client
 
@@ -57,7 +57,7 @@ pnpm --filter library-system-client dev
 
 The development server is available at `http://localhost:5173`.
 
-The client stores the reading list in browser local storage. Booking and borrow-request forms are protected by the login token and currently save only in the browser; the API does not yet provide reservation or borrowing endpoints.
+The client stores the reading list in browser local storage. Borrow requests and space bookings are submitted to the API; create the database tables with `pnpm exec prisma migrate dev` and add the available space records with `pnpm run db:seed`.
 
 ## Compile and run the project
 
