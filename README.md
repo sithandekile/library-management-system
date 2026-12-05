@@ -46,6 +46,17 @@ pnpm exec prisma generate
 
 The API provides full CRUD at `/genres` and `/books`, book search/filtering and pagination through `genreId`, `search`, `page`, and `limit` query parameters, and `/auth/register` and `/auth/login` endpoints. New accounts are always patrons; promote librarian accounts only through trusted database/admin tooling. Book creation, updates, and deletion require a bearer token for a user with the `LIBRARIAN` role. The Postman collection is in `docs/postman_collection.json`.
 
+## React client
+
+The patron catalog lives in `client/`. Its `client/.env` sets `VITE_API_URL` to the NestJS API; update it if the API runs at a different address. Start the API, then run the frontend from the repository root:
+
+```bash
+pnpm install
+pnpm --filter library-system-client dev
+```
+
+The development server is available at `http://localhost:5173`.
+
 ## Compile and run the project
 
 ```bash
